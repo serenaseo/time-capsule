@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Time Capsule</title>
+  <link rel="stylesheet" href="1.css" />
+ <script src="1.js" defer></script>
+
+</head>
+
+<body>
+  <div class="intro">
+    <div class="intro-title">this is 2026</div>
+    <div class="intro-grid"></div>
+  </div>
+
+  <main class="app">
+    <input id="m-school" type="radio" name="mode" class="route-input">
+    <input id="m-cafe" type="radio" name="mode" class="route-input">
+    <input id="m-weekend" type="radio" name="mode" class="route-input">
+    <input id="m-reset" type="radio" name="mode" class="route-input">
+    <input id="m-home" type="radio" name="mode" class="route-input">
+    <input id="m-off" type="radio" name="mode" class="route-input" checked>
+
+    <div class="route-ui">
+      <label for="m-school">school day</label>
+      <label for="m-cafe">cafe</label>
+      <label for="m-weekend">weekend</label>
+      <label for="m-reset">reset walk</label>
+      <label for="m-home">home</label>
+      <label for="m-off" class="dim">off</label>
+    </div>
+
+    <section class="map map-places" id="map">
+      <div class="map-grid"></div>
+      <svg class="routes" viewBox="0 0 1000 700" preserveAspectRatio="none" aria-hidden="true"></svg>
+
+      <div class="pnode p-herald show-home"><span class="pt">50 W 34th St · Herald Tower</span></div>
+      <div class="pnode p-parsons show-school"><span class="pt">66 5th Ave · Parsons</span></div>
+      <div class="pnode p-seoulsweet show-cafe"><span class="pt">2 W 32nd St · Seoul Sweet</span></div>
+      <div class="pnode p-pause show-cafe"><span class="pt">3 Clinton St · Pause Cafe</span></div>
+      <div class="pnode p-toribar show-cafe"><span class="pt">160 E 56th St · Izakaya Toribar</span></div>
+
+      <div class="pnode p-noho show-weekend"><span class="pt">NoHo · Manhattan</span></div>
+      <div class="pnode p-soho show-weekend"><span class="pt">SoHo · Manhattan</span></div>
+      <div class="pnode p-naminori show-weekend"><span class="pt">33 Carmine St · Nami Nori</span></div>
+      <div class="pnode p-sison show-weekend"><span class="pt">30 W 32nd St · Sison</span></div>
+      <div class="pnode p-gran show-weekend"><span class="pt">Greenpoint Ave · Gran Torino</span></div>
+
+      <div class="pnode p-central show-reset"><span class="pt">Central Park · NYC</span></div>
+
+      <div class="map-caption">
+        <div class="sub-title">where she once stood</div>
+        <div class="main-title">serena · 2026</div>
+      </div>
+    </section>
+<section class="ai" id="ai">
+  <div class="ai-inner">
+    <div class="ai-title">
+    </div>
+    <div class="ai-sub">
+      click anywhere
+    </div>
+  </div>
+
+  <div class="ai-clickzone" id="aiClickzone" aria-hidden="true"></div>
+
+  <div class="phrase-field" id="phraseField" aria-hidden="false"></div>
+
+  <div class="phrase-overlay" id="phraseOverlay" aria-hidden="true">
+<div class="phrase-card" role="dialog" aria-modal="true">
+
+  <div class="chat-head">
+    <div class="chat-row chat-q">
+      <span class="who">serena:</span>
+      <span class="msg">Based on our conversation, how would you describe me?</span>
+    </div>
+
+    <div class="chat-row chat-a">
+      <span class="who">chat gpt:</span>
+      <span class="msg" id="phraseBody"></span>
+    </div>
+  </div>
+
+
+
+      <div class="phrase-actions">
+        <span class="hint"> 2026 | Chat GPT 5.2 </span>
+        <button class="phrase-close" id="phraseClose" type="button">close</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+  </main>
+</body>
+</html>
